@@ -1,33 +1,44 @@
+# DeAIer
+
 <div align="center">
 
-<img src="docs/assets/banner-en.gif" alt="DeAIer: AI-writing paper's best helper: report, refine, rewrite" width="100%" />
+<img src="docs/assets/banner-en.gif" alt="DeAIer — Academic Writing Review and Improvement" width="100%" />
 
-<h3>Improve the clarity and naturalness of your paper through targeted feedback and revisions.</h3>
+### Make academic writing clearer, more precise, and more natural.
 
-<p>A skill for AI assistants: covering Word, LaTeX, Markdown or PDF,
-<br/>Detects generic or unclear writing, explains its findings, generates PDF or HTML reports, and makes revisions only with your approval.</p>
+**An academic writing review skill for AI agents.**
 
+Combining established writing analysis approaches with independently designed methods, DeAIer helps AI assistants review academic documents, explain potential writing issues, generate detailed reports, and support user-guided revisions.
 
-### Features
+</div>
 
-- Supports DOCX, Markdown, LaTeX, TXT, and PDF documents in both Chinese and English.
-- Understands academic paper structures, including chapters, sections, and common thesis layouts.
-- Identifies formulaic, vague, repetitive, or unsupported writing while considering academic context and legitimate writing conventions.
-- Provides explainable assessments based on writing patterns, contextual evidence, and the active AI assistant's judgment.
-- Generates detailed HTML and PDF reports with overall assessments, chapter-level breakdowns, and highlighted passages.
-- Supports user-confirmed rewriting across supported document formats while preserving original content, citations, equations, and formatting.
-- Verifies revisions and compares different document versions to track changes and identify potential issues.
-- Supports long documents, multi-file LaTeX projects, and batch processing.
-- Compatible with AI agents runtimes capable of executing local scripts.
+## Features
 
-### Safety Notes and Limitations
+- **Multi-format support:** Works with DOCX, Markdown, LaTeX, TXT, and PDF documents in both Chinese and English.
+- **Academic structure analysis:** Recognizes chapters, sections, and common academic paper structures.
+- **Writing issue analysis:** Identifies formulaic, vague, repetitive, or insufficiently supported writing while accounting for academic context and legitimate writing conventions.
+- **Explainable assessment:** Combines writing-pattern analysis, contextual evidence, and the active AI agent's judgment to produce interpretable feedback.
+- **Detailed reports:** Generates HTML and PDF reports with overall assessments, chapter-level breakdowns, and highlighted passages.
+- **User-guided revision:** Supports confirmed rewriting while aiming to preserve original meaning, citations, equations, and document formatting.
+- **Revision verification:** Compares document versions and checks revisions for potential issues.
+- **Long-document support:** Handles large documents, multi-file LaTeX projects, and batch processing.
+- **Agent integration:** Designed for AI agent runtimes capable of executing local scripts.
 
-- Reports are intended for reference and do not constitute definitive assessments.
-- This tool does not replace or replicate established plagiarism or AI-detection systems, such as CNKI, VIP, Wanfang, or Turnitin.
-- No detection result or score is guaranteed. The tool is designed to improve writing quality, not to bypass AI detectors or disguise the origin of content.
-- Revisions must preserve the original meaning, factual accuracy, technical terminology, formulas, numerical values, citations, and conclusions.
-- Missing evidence must never be fabricated. Do not invent experiments, results, examples, or references to strengthen an argument.
+## Design Philosophy
 
-### License
+DeAIer brings together ideas and techniques from existing writing analysis approaches while developing its own analysis methods and review workflow.
+
+Rather than relying on a single score or detection method, it combines deterministic text analysis, document structure, contextual evidence, and AI-assisted judgment to help users understand and improve their writing.
+
+## Safety Notes and Limitations
+
+- Assessments and scores are indicative references, not definitive judgments of writing quality or authorship.
+- DeAIer does not replace or replicate established plagiarism or AI-detection systems such as CNKI, VIP, Wanfang, or Turnitin.
+- No detection result or score is guaranteed. Its purpose is writing quality improvement, not bypassing AI detectors or disguising content authorship.
+- Revisions should preserve the original meaning, factual accuracy, technical terminology, formulas, numerical values, citations, and conclusions.
+- Missing evidence must never be fabricated. DeAIer should not invent experiments, results, examples, or references to strengthen an argument.
+- Users should review all suggested changes before accepting them.
+
+## License
 
 MIT
