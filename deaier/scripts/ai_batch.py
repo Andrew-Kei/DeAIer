@@ -8,7 +8,8 @@
 
 The summary (HTML, CSV for Excel, JSON) lists every document with its reference AI rate, the section
 that contributes most, the most frequent writing patterns and the number of repeated sentences. Like
-the single-document report it is a writing-quality self-check, not a detector result.
+The AI-writing assessment provides reference indicators, not proof of authorship.
+AI-writing assessment and writing quality are separate dimensions.
 """
 
 from __future__ import annotations
@@ -35,10 +36,14 @@ OUTPUT_MARKERS = (".DeAIer-comments.", ".revised.", ".DeAIer.", "DeAIer")
 
 
 def doc_id(rel: Path) -> str:
-    """Stable, filesystem-safe id from the path relative to the batch folder (extension kept)."""
-    raw = "__".join(rel.with_suffix("").parts) + "-" + rel.suffix.lstrip(".").lower()
-    return re.sub(r"[^\w.-]+", "_", raw, flags=re.UNICODE).strip("_") or "document"
+    """Readable, filesystem-safe id with a path-derived uniqueness suffix."""
+    import hashlib
 
+    normalized = rel.as_posix()
+    raw = "__".join(rel.with_suffix("").parts) + "-" + rel.suffix.lstrip(".").lower()
+    readable = re.sub(r"[^\w.-]+", "_", raw, flags=re.UNICODE).strip("_") or "document"
+    suffix = hashlib.sha256(normalized.encode("utf-8")).hexdigest()[:8]
+    return f"{readable}-{suffix}"
 
 def included_tex_files(files: list[Path]) -> set[Path]:
     """.tex files that another .tex file in the batch pulls in (chapter files of a thesis).
@@ -177,28 +182,32 @@ def batch_report(target: Path, annotate: bool = True, *, rate_target: float | No
                 sections = summary.get("sectionBreakdown") or []
                 cover = summary.get("coverage") or {}
                 row.update(
-                    coverage=cover.get("ratio", 1.0),
-                    note=f"{cover.get('judged')}/{cover.get('chunks')} chunks judged" if partial else "",
-                )
-                row.update(
                     status="partial" if partial else "done",
                     aiRate=summary["aiRate"],
                     suspiciousAiRate=summary["suspiciousAiRate"],
                     suspiciousChars=summary["suspiciousChars"],
-                    totalChars=summary["totalChars"],
+                    totalChars=cover.get("totalChars", entry.get("totalChars", 0)),
+                    judgedChars=cover.get("judgedChars", summary["totalChars"]),
+                    coverage=cover.get("ratio", 1.0),
+                    note=(
+                        f"{cover.get('judged', 0)}/{cover.get('chunks', 0)} chunks judged"
+                        if partial else ""
+                    ),
                     fragments=summary["fragmentCount"],
-                    topSection=f"{sections[0]['section']} ({percent(sections[0]['aiRate'])})" if sections else "",
-                    topSignals=[item["signal"] for item in (summary.get("topSignals") or [])[:3]],
+                    topSection=(
+                        f"{sections[0]['section']} ({percent(sections[0]['aiRate'])})"
+                        if sections else ""
+                    ),
+                    topSignals=[
+                        item["signal"]
+                        for item in (summary.get("topSignals") or [])[:3]
+                    ],
                     repeatedSentences=len(summary.get("internalRepetition") or []),
                     htmlPath=summary["htmlPath"],
                     pdfPath=summary["pdfPath"],
                     annotatedDocxPath=summary.get("annotatedDocxPath", ""),
                     residue=len(summary.get("generationResidue") or []),
                 )
-                if summary.get("target"):
-                    row["targetMet"] = bool(summary["target"]["met"])
-                    row["revisionChunks"] = len(summary.get("revisionPlan") or [])
-        rows.append(row)
     rows.sort(key=lambda r: (r["status"] != "done", -float(r.get("aiRate") or 0), r["file"]))
 
     done = [r for r in rows if r["status"] == "done"]
@@ -304,14 +313,21 @@ def render_batch_html(summary: dict[str, Any], out_dir: Path) -> str:
     body = []
     for row in summary["rows"]:
         rate = float(row.get("aiRate") or 0)
-        level = "high" if rate >= 0.3 else "medium" if rate >= 0.15 else "low"
-        links = " · ".join(filter(None, [link(row.get("htmlPath", ""), "HTML"), link(row.get("pdfPath", ""), "PDF"), link(row.get("annotatedDocxPath", ""), "批注版 Word")]))
+        coverage = row.get("coverage")
+
+        links = " · ".join(filter(None, [
+            link(row.get("htmlPath", ""), "HTML"),
+            link(row.get("pdfPath", ""), "PDF"),
+            link(row.get("annotatedDocxPath", ""), "批注版 Word"),
+        ]))
+
         body.append(
             "<tr>"
             f"<td class=\"file\">{html.escape(row['file'])}</td>"
             f"<td>{STATUS_TEXT.get(row['status'], row['status'])}</td>"
-            f"<td class=\"num {level if row['status'] == 'done' else ''}\">{percent(rate) if row['status'] in ('done', 'partial') else '-'}</td>"
+            f"<td class=\"num\">{percent(rate) if row['status'] in ('done', 'partial') else '-'}</td>"
             f"<td class=\"num\">{row.get('totalChars') or '-'}</td>"
+            f"<td class=\"num\">{percent(float(coverage)) if coverage is not None else '-'}</td>"
             f"<td class=\"num\">{row.get('fragments', '-')}</td>"
             f"<td>{html.escape(row.get('topSection') or '-')}</td>"
             f"<td>{html.escape('、'.join(row.get('topSignals') or []) or '-')}</td>"
@@ -362,7 +378,20 @@ def render_batch_html(summary: dict[str, Any], out_dir: Path) -> str:
   {target_card(summary)}
 </section>
 <div class="wrap"><table>
-<thead><tr><th>文件</th><th>状态</th><th>AI率（参考）</th><th>总字数</th><th>疑似片段</th><th>最需修改的章节</th><th>高频写作模式</th><th>前后重复</th><th>生成痕迹</th>{'<th>达标</th>' if with_target else ''}<th>报告</th></tr></thead>
+<thead><tr>
+<th>文件</th>
+<th>状态</th>
+<th>AI率（参考）</th>
+<th>总字数</th>
+<th>判断覆盖率</th>
+<th>疑似片段</th>
+<th>主要贡献章节</th>
+<th>高频写作模式</th>
+<th>前后重复</th>
+<th>生成痕迹</th>
+{'<th>达标</th>' if with_target else ''}
+<th>报告</th>
+</tr></thead>
 <tbody>
 {''.join(body)}
 </tbody>
