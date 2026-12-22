@@ -1,0 +1,8 @@
+interface:
+  display_name: "DeAIer"
+  short_description: "AI-writing self-check ,report and rewrite for doc, LaTeX, pdf, Markdown"
+  brand_color: "#7656C9"
+  default_prompt: "Use $ai-check to generate an AI-writing-rate report for this paper (Word, Markdown, LaTeX or PDF), then ask before revising it."
+
+policy:
+  allow_implicit_invocation: true
