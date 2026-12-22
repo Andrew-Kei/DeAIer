@@ -1,0 +1,100 @@
+{
+  "results": [
+    {
+      "chunkId": "chunk-0001",
+      "aigcValue": null,
+      "verdict": "",
+      "sensitivity": "",
+      "reason": "",
+      "signals": []
+    },
+    {
+      "chunkId": "chunk-0002",
+      "aigcValue": null,
+      "verdict": "",
+      "sensitivity": "",
+      "reason": "",
+      "signals": []
+    },
+    {
+      "chunkId": "chunk-0003",
+      "aigcValue": null,
+      "verdict": "",
+      "sensitivity": "",
+      "reason": "",
+      "signals": []
+    },
+    {
+      "chunkId": "chunk-0004",
+      "aigcValue": null,
+      "verdict": "",
+      "sensitivity": "",
+      "reason": "",
+      "signals": []
+    },
+    {
+      "chunkId": "chunk-0005",
+      "aigcValue": null,
+      "verdict": "",
+      "sensitivity": "",
+      "reason": "",
+      "signals": []
+    },
+    {
+      "chunkId": "chunk-0006",
+      "aigcValue": null,
+      "verdict": "",
+      "sensitivity": "",
+      "reason": "",
+      "signals": []
+    },
+    {
+      "chunkId": "chunk-0007",
+      "aigcValue": null,
+      "verdict": "",
+      "sensitivity": "",
+      "reason": "",
+      "signals": []
+    },
+    {
+      "chunkId": "chunk-0008",
+      "aigcValue": null,
+      "verdict": "",
+      "sensitivity": "",
+      "reason": "",
+      "signals": []
+    },
+    {
+      "chunkId": "chunk-0009",
+      "aigcValue": null,
+      "verdict": "",
+      "sensitivity": "",
+      "reason": "",
+      "signals": []
+    },
+    {
+      "chunkId": "chunk-0010",
+      "aigcValue": null,
+      "verdict": "",
+      "sensitivity": "",
+      "reason": "",
+      "signals": []
+    },
+    {
+      "chunkId": "chunk-0011",
+      "aigcValue": null,
+      "verdict": "",
+      "sensitivity": "",
+      "reason": "",
+      "signals": []
+    },
+    {
+      "chunkId": "chunk-0012",
+      "aigcValue": null,
+      "verdict": "",
+      "sensitivity": "",
+      "reason": "",
+      "signals": []
+    }
+  ]
+}

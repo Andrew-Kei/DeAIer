@@ -1,0 +1,648 @@
+{
+  "schemaVersion": 2,
+  "tool": "DeAIer",
+  "sourcePath": "C:\\ai_self_learning_winter_plan\\deaier-skills-main\\_skill_e2e_test\\run-20261222-233313\\fixture_paper.docx",
+  "sourceFormat": "docx",
+  "documentTitle": "Adaptive Scheduling for Low-Power Edge Inference in Campus Sensor Networks",
+  "author": "Test Fixture Author",
+  "createdAt": "2026-12-22T23:34:38+08:00",
+  "totalChars": 6125,
+  "chunking": {
+    "maxCharsPerChunk": 900,
+    "minReportChars": 24
+  },
+  "chunks": [
+    {
+      "chunkId": "chunk-0001",
+      "sectionType": "abstract",
+      "sectionTitle": "Abstract",
+      "text": "Edge computing plays an important role in modern intelligent systems. In recent years, with the rapid development of artificial intelligence and the Internet of Things, the deployment of inference workloads on battery-powered devices has attracted extensive attention. In this paper, we propose an adaptive scheduling method for low-power edge inference in campus sensor networks. The method assigns inference tasks to sensor nodes according to their remaining energy and their observed queueing delay. We evaluate the method on 120 nodes deployed in three campus buildings over six months. The results show that the proposed method reduces the average inference latency from 412 ms to 268 ms and lowers the deadline miss rate from 6.2% to 2.8%. The findings demonstrate the effectiveness of the proposed approach and provide useful insights for the design of future edge systems.",
+      "charCount": 746,
+      "importance": "high",
+      "traceFeatures": {
+        "riskSignals": [
+          "泛化套话:crucial role"
+        ],
+        "mitigatingSignals": [
+          "具体证据:实验指标",
+          "定量结果支撑"
+        ],
+        "templatePhrases": [],
+        "connectorCount": 0,
+        "connectorDensity": 0.0,
+        "sentenceCount": 7,
+        "sentenceLengthVariance": 1172.245,
+        "sentenceLengthCV": 0.321,
+        "uniformSentenceRhythm": false,
+        "genericClaimCount": 1,
+        "evidenceMarkers": [
+          "实验指标"
+        ],
+        "repeatedOpeners": [],
+        "unquantifiedClaimCount": 0,
+        "contextNotes": [],
+        "signalExamples": {
+          "泛化套话:crucial role": "plays an important role"
+        }
+      },
+      "chapterTitle": "Abstract",
+      "sectionPath": [
+        "Abstract"
+      ],
+      "lang": "en",
+      "sectionRole": "abstract",
+      "textHash": "115a1a7a76bb"
+    },
+    {
+      "chunkId": "chunk-0002",
+      "sectionType": "body",
+      "sectionTitle": "1 Introduction",
+      "text": "In recent years, with the rapid development of artificial intelligence and the Internet of Things, edge computing has attracted extensive attention from both academia and industry. Edge computing plays an important role in modern intelligent systems. It is worth noting that edge computing is very important for many practical applications, and many researchers have studied this problem from different perspectives.\nBattery-powered sensor nodes are usually constrained in memory and in energy. On the testbed used in this study, every node provides 64 MB of RAM and draws between 8 mW and 34 mW depending on the duty cycle. Inference tasks arrive at a mean rate of 0.8 tasks per minute per node during teaching hours, and each task must complete within 500 ms to be useful for the occupancy-monitoring application described in Section 3.",
+      "charCount": 705,
+      "importance": "medium",
+      "traceFeatures": {
+        "riskSignals": [
+          "模板表达:It is worth noting",
+          "泛化套话:crucial role"
+        ],
+        "mitigatingSignals": [
+          "具体证据:实验指标",
+          "具体证据:模型或方法名"
+        ],
+        "templatePhrases": [
+          "It is worth noting"
+        ],
+        "connectorCount": 0,
+        "connectorDensity": 0.0,
+        "sentenceCount": 6,
+        "sentenceLengthVariance": 1955.583,
+        "sentenceLengthCV": 0.376,
+        "uniformSentenceRhythm": false,
+        "genericClaimCount": 1,
+        "evidenceMarkers": [
+          "实验指标",
+          "模型或方法名"
+        ],
+        "repeatedOpeners": [],
+        "unquantifiedClaimCount": 0,
+        "contextNotes": [],
+        "signalExamples": {
+          "模板表达:It is worth noting": "It is worth noting that",
+          "泛化套话:crucial role": "plays an important role"
+        }
+      },
+      "chapterTitle": "1 Introduction",
+      "sectionPath": [
+        "1 Introduction"
+      ],
+      "lang": "en",
+      "sectionRole": "introduction",
+      "textHash": "5379c9da9543"
+    },
+    {
+      "chunkId": "chunk-0003",
+      "sectionType": "body",
+      "sectionTitle": "1 Introduction",
+      "text": "The contributions of this paper are as follows. First, we formulate the inference scheduling problem as an energy-constrained deadline problem. Second, we propose a lightweight scheduler that requires no offline training. Third, we report a six-month deployment on a campus testbed. These contributions are significant and provide a solid foundation for future work.",
+      "charCount": 314,
+      "importance": "medium",
+      "traceFeatures": {
+        "riskSignals": [
+          "模板表达:Firstly/Secondly/Finally",
+          "句式节奏过于均匀"
+        ],
+        "mitigatingSignals": [],
+        "templatePhrases": [
+          "Firstly/Secondly/Finally"
+        ],
+        "connectorCount": 0,
+        "connectorDensity": 0.0,
+        "sentenceCount": 5,
+        "sentenceLengthVariance": 242.16,
+        "sentenceLengthCV": 0.248,
+        "uniformSentenceRhythm": true,
+        "genericClaimCount": 0,
+        "evidenceMarkers": [],
+        "repeatedOpeners": [],
+        "unquantifiedClaimCount": 0,
+        "contextNotes": [],
+        "signalExamples": {
+          "模板表达:Firstly/Secondly/Finally": "First, we formul…training. Third,"
+        }
+      },
+      "chapterTitle": "1 Introduction",
+      "sectionPath": [
+        "1 Introduction"
+      ],
+      "lang": "en",
+      "sectionRole": "introduction",
+      "textHash": "84d7873f8f46"
+    },
+    {
+      "chunkId": "chunk-0004",
+      "sectionType": "body",
+      "sectionTitle": "1.1 Background",
+      "text": "Edge computing has become a key technology for many applications. Edge computing plays an important role in modern intelligent systems. Many studies have shown that edge computing can improve the performance of intelligent applications, although the exact conditions under which these improvements appear are rarely discussed.\nSensor networks in campus buildings generate continuous streams of occupancy, temperature and acoustic measurements. The occupancy stream used here is sampled once per second per room, and the raw stream is aggregated into 30-second windows before inference.",
+      "charCount": 503,
+      "importance": "medium",
+      "traceFeatures": {
+        "riskSignals": [
+          "泛化套话:crucial role"
+        ],
+        "mitigatingSignals": [],
+        "templatePhrases": [],
+        "connectorCount": 0,
+        "connectorDensity": 0.0,
+        "sentenceCount": 5,
+        "sentenceLengthVariance": 1625.84,
+        "sentenceLengthCV": 0.401,
+        "uniformSentenceRhythm": false,
+        "genericClaimCount": 1,
+        "evidenceMarkers": [],
+        "repeatedOpeners": [],
+        "unquantifiedClaimCount": 0,
+        "contextNotes": [],
+        "signalExamples": {
+          "泛化套话:crucial role": "plays an important role"
+        }
+      },
+      "chapterTitle": "1 Introduction",
+      "sectionPath": [
+        "1 Introduction",
+        "1.1 Background"
+      ],
+      "lang": "en",
+      "sectionRole": "related_work",
+      "textHash": "b512b095c468"
+    },
+    {
+      "chunkId": "chunk-0005",
+      "sectionType": "body",
+      "sectionTitle": "1.2 Research Questions",
+      "text": "This study addresses three research questions. RQ1 asks whether energy-aware task placement reduces deadline misses under bursty arrivals. RQ2 asks how much energy per inference can be saved without increasing latency. RQ3 asks whether the scheduler remains stable when nodes join and leave the network during a semester.",
+      "charCount": 274,
+      "importance": "medium",
+      "traceFeatures": {
+        "riskSignals": [
+          "句式节奏过于均匀",
+          "句首重复:rq"
+        ],
+        "mitigatingSignals": [
+          "具体证据:模型或方法名",
+          "领域方法细节"
+        ],
+        "templatePhrases": [],
+        "connectorCount": 0,
+        "connectorDensity": 0.0,
+        "sentenceCount": 4,
+        "sentenceLengthVariance": 299.25,
+        "sentenceLengthCV": 0.253,
+        "uniformSentenceRhythm": true,
+        "genericClaimCount": 0,
+        "evidenceMarkers": [
+          "模型或方法名"
+        ],
+        "repeatedOpeners": [
+          "rq"
+        ],
+        "unquantifiedClaimCount": 0,
+        "contextNotes": [],
+        "signalExamples": {}
+      },
+      "chapterTitle": "1 Introduction",
+      "sectionPath": [
+        "1 Introduction",
+        "1.2 Research Questions"
+      ],
+      "lang": "en",
+      "sectionRole": "introduction",
+      "textHash": "11fadbfb804c"
+    },
+    {
+      "chunkId": "chunk-0006",
+      "sectionType": "body",
+      "sectionTitle": "2 Related Work",
+      "text": "A large body of literature has studied task offloading in edge environments [1]. Many authors argue that offloading improves latency and energy efficiency [2]. Chen et al. (2022) compare several heuristics on a small testbed and report gains of up to 20% [3]. However, most of this work assumes stable network conditions and does not consider the energy state of individual nodes in detail.\nReinforcement-learning schedulers have also been proposed [4]. These methods can adapt to changing workloads, but they require training data that is often unavailable in small deployments, and their behaviour is difficult to explain to operators. The relationship between these methods and the proposed approach is therefore complementary rather than competitive, and both directions are important for the development of the field.",
+      "charCount": 698,
+      "importance": "medium",
+      "traceFeatures": {
+        "riskSignals": [],
+        "mitigatingSignals": [
+          "具体证据:引用编号",
+          "具体证据:实验指标",
+          "定量结果支撑"
+        ],
+        "templatePhrases": [],
+        "connectorCount": 2,
+        "connectorDensity": 0.286,
+        "sentenceCount": 7,
+        "sentenceLengthVariance": 1580.204,
+        "sentenceLengthCV": 0.399,
+        "uniformSentenceRhythm": false,
+        "genericClaimCount": 0,
+        "evidenceMarkers": [
+          "引用编号",
+          "实验指标"
+        ],
+        "repeatedOpeners": [],
+        "unquantifiedClaimCount": 0,
+        "contextNotes": [],
+        "signalExamples": {}
+      },
+      "chapterTitle": "2 Related Work",
+      "sectionPath": [
+        "2 Related Work"
+      ],
+      "lang": "en",
+      "sectionRole": "related_work",
+      "textHash": "6666b7fbd223"
+    },
+    {
+      "chunkId": "chunk-0007",
+      "sectionType": "body",
+      "sectionTitle": "3.1 System Model",
+      "text": "We model each node as a single-server queue with an energy budget. Tasks arrive according to a Poisson process with rate 0.8 tasks per minute, service time is drawn from a measured distribution with mean 180 ms, and the deadline is 500 ms. A node is considered unavailable when its remaining energy falls below 15% of capacity.",
+      "charCount": 271,
+      "importance": "medium",
+      "traceFeatures": {
+        "riskSignals": [],
+        "mitigatingSignals": [
+          "具体证据:实验指标"
+        ],
+        "templatePhrases": [],
+        "connectorCount": 0,
+        "connectorDensity": 0.0,
+        "sentenceCount": 3,
+        "sentenceLengthVariance": 1394.889,
+        "sentenceLengthCV": 0.413,
+        "uniformSentenceRhythm": false,
+        "genericClaimCount": 0,
+        "evidenceMarkers": [
+          "实验指标"
+        ],
+        "repeatedOpeners": [],
+        "unquantifiedClaimCount": 0,
+        "contextNotes": [],
+        "signalExamples": {}
+      },
+      "chapterTitle": "3 Method",
+      "sectionPath": [
+        "3 Method",
+        "3.1 System Model"
+      ],
+      "lang": "en",
+      "sectionRole": "methods",
+      "textHash": "af825283cf70"
+    },
+    {
+      "chunkId": "chunk-0008",
+      "sectionType": "body",
+      "sectionTitle": "3.2 Deadline-Aware Round Robin",
+      "text": "The proposed scheduler, Deadline-Aware Round Robin (DARR), assigns each arriving task to the eligible node with the smallest value of estimated delay divided by remaining energy. Ties are broken by node identifier. The scheduler recomputes its estimate every 30 seconds and runs on a gateway with a quad-core processor and 4 GB of RAM.",
+      "charCount": 282,
+      "importance": "medium",
+      "traceFeatures": {
+        "riskSignals": [],
+        "mitigatingSignals": [
+          "具体证据:实验指标",
+          "具体证据:模型或方法名",
+          "领域方法细节"
+        ],
+        "templatePhrases": [],
+        "connectorCount": 0,
+        "connectorDensity": 0.0,
+        "sentenceCount": 3,
+        "sentenceLengthVariance": 2534.0,
+        "sentenceLengthCV": 0.536,
+        "uniformSentenceRhythm": false,
+        "genericClaimCount": 0,
+        "evidenceMarkers": [
+          "实验指标",
+          "模型或方法名"
+        ],
+        "repeatedOpeners": [],
+        "unquantifiedClaimCount": 0,
+        "contextNotes": [],
+        "signalExamples": {}
+      },
+      "chapterTitle": "3 Method",
+      "sectionPath": [
+        "3 Method",
+        "3.2 Deadline-Aware Round Robin"
+      ],
+      "lang": "en",
+      "sectionRole": "methods",
+      "textHash": "c0aa6c2c59d4"
+    },
+    {
+      "chunkId": "chunk-0009",
+      "sectionType": "body",
+      "sectionTitle": "3.3 Experimental Setup",
+      "text": "The deployment covered 120 nodes in three campus buildings from March to August 2024. We compared DARR with two baselines: static round robin and a greedy latency-first policy. Each configuration ran for four weeks, and the reported values are means over the full period. Latency was measured at the gateway, and energy per inference was measured with an inline power monitor at 10 Hz.",
+      "charCount": 322,
+      "importance": "medium",
+      "traceFeatures": {
+        "riskSignals": [
+          "句式节奏过于均匀"
+        ],
+        "mitigatingSignals": [
+          "具体证据:实验指标",
+          "具体证据:模型或方法名",
+          "具体证据:实验结果表述"
+        ],
+        "templatePhrases": [],
+        "connectorCount": 0,
+        "connectorDensity": 0.0,
+        "sentenceCount": 4,
+        "sentenceLengthVariance": 67.25,
+        "sentenceLengthCV": 0.102,
+        "uniformSentenceRhythm": true,
+        "genericClaimCount": 0,
+        "evidenceMarkers": [
+          "实验指标",
+          "模型或方法名",
+          "实验结果表述"
+        ],
+        "repeatedOpeners": [],
+        "unquantifiedClaimCount": 0,
+        "contextNotes": [],
+        "signalExamples": {}
+      },
+      "chapterTitle": "3 Method",
+      "sectionPath": [
+        "3 Method",
+        "3.3 Experimental Setup"
+      ],
+      "lang": "en",
+      "sectionRole": "results",
+      "textHash": "aa03185640a8"
+    },
+    {
+      "chunkId": "chunk-0010",
+      "sectionType": "body",
+      "sectionTitle": "4 Results",
+      "text": "DARR reduced mean latency by 35% relative to static round robin and lowered energy per inference from 21.4 mJ to 17.9 mJ. The deadline miss rate fell from 6.2% to 2.8%. The greedy policy reached 331 ms and 19.8 mJ, which places it between the two other configurations on both metrics.\nThe results clearly demonstrate the superiority of the proposed method and show that it is significantly better than all baselines in every scenario. This confirms that energy-aware scheduling is the right direction for edge inference. It is worth noting that the proposed method is very effective and has great potential for real-world deployment [citation needed].\nWe also observed that the benefit of DARR was larger in Building B, where the load per node was highest. In Building C the difference between DARR and the greedy policy was 22 ms, which is within the range of run-to-run variation measured during the pilot week.",
+      "charCount": 761,
+      "importance": "medium",
+      "traceFeatures": {
+        "riskSignals": [
+          "模板表达:It is worth noting",
+          "句式节奏过于均匀"
+        ],
+        "mitigatingSignals": [
+          "具体证据:实验指标",
+          "具体证据:模型或方法名",
+          "具体证据:实验结果表述",
+          "定量结果支撑"
+        ],
+        "templatePhrases": [
+          "It is worth noting"
+        ],
+        "connectorCount": 0,
+        "connectorDensity": 0.0,
+        "sentenceCount": 8,
+        "sentenceLengthVariance": 790.109,
+        "sentenceLengthCV": 0.295,
+        "uniformSentenceRhythm": true,
+        "genericClaimCount": 0,
+        "evidenceMarkers": [
+          "实验指标",
+          "模型或方法名",
+          "实验结果表述"
+        ],
+        "repeatedOpeners": [],
+        "unquantifiedClaimCount": 0,
+        "contextNotes": [],
+        "signalExamples": {
+          "模板表达:It is worth noting": "It is worth noting that"
+        }
+      },
+      "chapterTitle": "4 Results",
+      "sectionPath": [
+        "4 Results"
+      ],
+      "lang": "en",
+      "sectionRole": "results",
+      "textHash": "69bcc47cd9eb"
+    },
+    {
+      "chunkId": "chunk-0011",
+      "sectionType": "body",
+      "sectionTitle": "5 Discussion",
+      "text": "The experimental results show that the proposed method is effective. Edge computing plays an important role in modern intelligent systems, and scheduling is a key problem in this area. The findings of this study are consistent with those reported in previous work, and they provide useful guidance for practitioners who design similar systems.\nSeveral limitations should be acknowledged. The deployment covered a single campus, and the occupancy stream came from one sensor family. Nodes in Building C were powered from mains outlets during two of the four weeks, so the energy figures for that building reflect a mixed power supply. We did not evaluate the scheduler under adversarial workloads or with models larger than 12 MB.",
+      "charCount": 614,
+      "importance": "medium",
+      "traceFeatures": {
+        "riskSignals": [
+          "泛化套话:crucial role"
+        ],
+        "mitigatingSignals": [
+          "具体证据:实验指标"
+        ],
+        "templatePhrases": [],
+        "connectorCount": 0,
+        "connectorDensity": 0.0,
+        "sentenceCount": 7,
+        "sentenceLengthVariance": 1006.49,
+        "sentenceLengthCV": 0.362,
+        "uniformSentenceRhythm": false,
+        "genericClaimCount": 1,
+        "evidenceMarkers": [
+          "实验指标"
+        ],
+        "repeatedOpeners": [],
+        "unquantifiedClaimCount": 0,
+        "contextNotes": [],
+        "signalExamples": {
+          "泛化套话:crucial role": "plays an important role"
+        }
+      },
+      "chapterTitle": "5 Discussion",
+      "sectionPath": [
+        "5 Discussion"
+      ],
+      "lang": "en",
+      "sectionRole": "discussion",
+      "textHash": "017042dfb29e"
+    },
+    {
+      "chunkId": "chunk-0012",
+      "sectionType": "conclusion",
+      "sectionTitle": "6 Conclusion",
+      "text": "In this paper, we proposed an adaptive scheduling method for low-power edge inference in campus sensor networks. The method assigns inference tasks to sensor nodes according to their remaining energy and their observed queueing delay. We evaluated the method on 120 nodes deployed in three campus buildings over six months. The results show that the proposed method reduces the average inference latency from 412 ms to 268 ms and lowers the deadline miss rate from 6.2% to 2.8%.\nFuture work will extend the scheduler to heterogeneous accelerators and will study its behaviour under longer deployment periods. Overall, the study shows that careful scheduling can improve both latency and energy use, and it opens several directions for further research.",
+      "charCount": 635,
+      "importance": "high",
+      "traceFeatures": {
+        "riskSignals": [
+          "句式节奏过于均匀"
+        ],
+        "mitigatingSignals": [
+          "具体证据:实验指标",
+          "定量结果支撑"
+        ],
+        "templatePhrases": [],
+        "connectorCount": 1,
+        "connectorDensity": 0.167,
+        "sentenceCount": 6,
+        "sentenceLengthVariance": 310.139,
+        "sentenceLengthCV": 0.166,
+        "uniformSentenceRhythm": true,
+        "genericClaimCount": 0,
+        "evidenceMarkers": [
+          "实验指标"
+        ],
+        "repeatedOpeners": [],
+        "unquantifiedClaimCount": 0,
+        "contextNotes": [],
+        "signalExamples": {}
+      },
+      "chapterTitle": "6 Conclusion",
+      "sectionPath": [
+        "6 Conclusion"
+      ],
+      "lang": "en",
+      "sectionRole": "conclusion",
+      "textHash": "3153c59e06a9"
+    }
+  ],
+  "skipped": [
+    {
+      "kind": "references",
+      "paragraphs": 4,
+      "chars": 324,
+      "sample": "[1] A. Example, B. Sample. Task offloading in edge environme",
+      "label": "参考文献"
+    },
+    {
+      "kind": "cover",
+      "paragraphs": 3,
+      "chars": 127,
+      "sample": "Adaptive Scheduling for Low-Power Edge Inference in Campus S",
+      "label": "封面与题名信息"
+    },
+    {
+      "kind": "keywords",
+      "paragraphs": 1,
+      "chars": 67,
+      "sample": "Keywords: edge computing; scheduling; low-power inference; s",
+      "label": "关键词"
+    },
+    {
+      "kind": "caption",
+      "paragraphs": 1,
+      "chars": 55,
+      "sample": "Table 1 summarises the main measurements for the three polic",
+      "label": "图表标题"
+    }
+  ],
+  "internalRepetition": [
+    {
+      "similarity": 1.0,
+      "chars": 60,
+      "first": {
+        "chunkId": "chunk-0001",
+        "sectionTitle": "Abstract",
+        "text": "Edge computing plays an important role in modern intelligent systems."
+      },
+      "second": {
+        "chunkId": "chunk-0002",
+        "sectionTitle": "1 Introduction",
+        "text": "Edge computing plays an important role in modern intelligent systems."
+      }
+    },
+    {
+      "similarity": 1.0,
+      "chars": 60,
+      "first": {
+        "chunkId": "chunk-0001",
+        "sectionTitle": "Abstract",
+        "text": "Edge computing plays an important role in modern intelligent systems."
+      },
+      "second": {
+        "chunkId": "chunk-0004",
+        "sectionTitle": "1.1 Background",
+        "text": "Edge computing plays an important role in modern intelligent systems."
+      }
+    },
+    {
+      "similarity": 1.0,
+      "chars": 60,
+      "first": {
+        "chunkId": "chunk-0001",
+        "sectionTitle": "Abstract",
+        "text": "Edge computing plays an important role in modern intelligent systems."
+      },
+      "second": {
+        "chunkId": "chunk-0011",
+        "sectionTitle": "5 Discussion",
+        "text": "Edge computing plays an important role in modern intelligent systems, and scheduling is a key problem in this area."
+      }
+    },
+    {
+      "similarity": 1.0,
+      "chars": 127,
+      "first": {
+        "chunkId": "chunk-0001",
+        "sectionTitle": "Abstract",
+        "text": "The results show that the proposed method reduces the average inference latency from 412 ms to 268 ms and lowers the deadline miss rate from 6.2% to 2.8%."
+      },
+      "second": {
+        "chunkId": "chunk-0012",
+        "sectionTitle": "6 Conclusion",
+        "text": "The results show that the proposed method reduces the average inference latency from 412 ms to 268 ms and lowers the deadline miss rate from 6.2% to 2.8%."
+      }
+    },
+    {
+      "similarity": 1.0,
+      "chars": 104,
+      "first": {
+        "chunkId": "chunk-0001",
+        "sectionTitle": "Abstract",
+        "text": "The method assigns inference tasks to sensor nodes according to their remaining energy and their observed queueing delay."
+      },
+      "second": {
+        "chunkId": "chunk-0012",
+        "sectionTitle": "6 Conclusion",
+        "text": "The method assigns inference tasks to sensor nodes according to their remaining energy and their observed queueing delay."
+      }
+    },
+    {
+      "similarity": 0.943,
+      "chars": 95,
+      "first": {
+        "chunkId": "chunk-0001",
+        "sectionTitle": "Abstract",
+        "text": "In this paper, we propose an adaptive scheduling method for low-power edge inference in campus sensor networks."
+      },
+      "second": {
+        "chunkId": "chunk-0012",
+        "sectionTitle": "6 Conclusion",
+        "text": "In this paper, we proposed an adaptive scheduling method for low-power edge inference in campus sensor networks."
+      }
+    },
+    {
+      "similarity": 0.925,
+      "chars": 73,
+      "first": {
+        "chunkId": "chunk-0001",
+        "sectionTitle": "Abstract",
+        "text": "We evaluate the method on 120 nodes deployed in three campus buildings over six months."
+      },
+      "second": {
+        "chunkId": "chunk-0012",
+        "sectionTitle": "6 Conclusion",
+        "text": "We evaluated the method on 120 nodes deployed in three campus buildings over six months."
+      }
+    }
+  ],
+  "generationResidue": [
+    {
+      "kind": "placeholder",
+      "label": "未填写的占位符",
+      "match": "[citation needed]",
+      "text": "…potential for real-world deployment [citation needed].",
+      "paragraphIndex": 28
+    }
+  ],
+  "structureWarnings": []
+}

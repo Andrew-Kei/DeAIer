@@ -1,0 +1,128 @@
+{
+  "results": [
+    {
+      "chunkId": "chunk-0001",
+      "aigcValue": 0.42,
+      "verdict": "suspicious",
+      "sensitivity": "medium",
+      "reason": "Opens with a broad importance claim (\"plays an important role in modern intelligent systems\") and closes with a stock value sentence (\"demonstrate the effectiveness ... provide useful insights\"). The middle sentences do carry concrete figures (120 nodes, six months, 412 ms to 268 ms). Formulaic framing around specific content.",
+      "signals": [
+        "generic_claim",
+        "formulaic_closure",
+        "significance_inflation"
+      ]
+    },
+    {
+      "chunkId": "chunk-0002",
+      "aigcValue": 0.5,
+      "verdict": "suspicious",
+      "sensitivity": "medium",
+      "reason": "First paragraph uses \"with the rapid development of\", \"It is worth noting that\" and a self-referential vagueness (\"many researchers have studied this problem from different perspectives\") with no citation. Second paragraph is specific (64 MB RAM, 8-34 mW, 0.8 tasks/min, 500 ms deadline), so only part of the chunk shows the pattern.",
+      "signals": [
+        "template_phrase",
+        "generic_claim",
+        "missing_boundary"
+      ]
+    },
+    {
+      "chunkId": "chunk-0003",
+      "aigcValue": 0.58,
+      "verdict": "suspicious",
+      "sensitivity": "medium",
+      "reason": "Contribution list in First/Second/Third form followed by an unmotivated closing claim (\"These contributions are significant and provide a solid foundation for future work\"). The three contributions themselves are stated concretely, but the framing is formulaic.",
+      "signals": [
+        "contribution_list",
+        "significance_inflation",
+        "uniform_rhythm"
+      ]
+    },
+    {
+      "chunkId": "chunk-0004",
+      "aigcValue": 0.55,
+      "verdict": "suspicious",
+      "sensitivity": "medium",
+      "reason": "The sentence \"Edge computing plays an important role in modern intelligent systems.\" is repeated verbatim from the abstract and appears again in Section 5. The paragraph also generalises (\"Many studies have shown that edge computing can improve the performance\") without naming any study.",
+      "signals": [
+        "internal_repetition",
+        "generic_claim",
+        "missing_citation"
+      ]
+    },
+    {
+      "chunkId": "chunk-0005",
+      "aigcValue": 0.25,
+      "verdict": "human",
+      "sensitivity": "low",
+      "reason": "Three research questions in RQ1/RQ2/RQ3 form. The enumeration is predictable, but each question names a distinct aspect (bursty arrivals, energy per inference, node churn) and states a measurable condition.",
+      "signals": [
+        "formulaic_enumeration"
+      ]
+    },
+    {
+      "chunkId": "chunk-0006",
+      "aigcValue": 0.28,
+      "verdict": "human",
+      "sensitivity": "low",
+      "reason": "Related work is anchored in citation markers [1]-[4] and a reported figure (gains of up to 20%). The closing sentence (\"both directions are important for the development of the field\") is a generic nicety, but the paragraph as a whole stays specific to prior methods.",
+      "signals": [
+        "generic_closure"
+      ]
+    },
+    {
+      "chunkId": "chunk-0008",
+      "aigcValue": 0.15,
+      "verdict": "human",
+      "sensitivity": "low",
+      "reason": "Describes the DARR policy with its assignment rule, tie-breaking, re-estimation interval (30 s) and gateway hardware. The wording is plain procedure description rather than template prose.",
+      "signals": []
+    },
+    {
+      "chunkId": "chunk-0009",
+      "aigcValue": 0.2,
+      "verdict": "human",
+      "sensitivity": "low",
+      "reason": "Deployment and measurement setup with dates, counts, baselines and the 10 Hz power-monitor detail. The scanner flags uniform sentence rhythm, but the content is specific and checkable.",
+      "signals": [
+        "uniform_rhythm"
+      ]
+    },
+    {
+      "chunkId": "chunk-0010",
+      "aigcValue": 0.58,
+      "verdict": "suspicious",
+      "sensitivity": "high",
+      "reason": "Two of three paragraphs report numbers precisely (35%, 21.4 to 17.9 mJ, 6.2% to 2.8%, 331 ms, 22 ms). The second paragraph overclaims (\"clearly demonstrate the superiority ... better than all baselines in every scenario\") - which the Building C result in the same chunk qualifies - and ends with \"It is worth noting that ...\" plus an unfilled \"[citation needed]\" placeholder.",
+      "signals": [
+        "unsupported_superlative",
+        "template_phrase",
+        "citation_placeholder",
+        "overgeneralization"
+      ]
+    },
+    {
+      "chunkId": "chunk-0011",
+      "aigcValue": 0.5,
+      "verdict": "suspicious",
+      "sensitivity": "medium",
+      "reason": "First paragraph asserts effectiveness and consistency with \"previous work\" without a citation, and repeats the abstract's \"Edge computing plays an important role ...\" sentence. The limitations paragraph, by contrast, is specific (single campus, one sensor family, mains power in Building C, 12 MB model cap).",
+      "signals": [
+        "generic_claim",
+        "internal_repetition",
+        "missing_citation"
+      ]
+    },
+    {
+      "chunkId": "chunk-0012",
+      "aigcValue": 0.55,
+      "verdict": "suspicious",
+      "sensitivity": "medium",
+      "reason": "Conclusion restates the abstract almost verbatim (two sentences at similarity 1.0 and two above 0.9), then closes with \"Overall, the study shows ...\" and \"opens several directions for further research\". The figures it repeats are correct for this document, so the issue is redundancy of framing, not accuracy.",
+      "signals": [
+        "internal_repetition",
+        "template_phrase",
+        "formulaic_closure"
+      ]
+    }
+  ],
+  "judge": "Bionic agent (DeAIer skill installation test, manual reading of scan chunks)"
+}

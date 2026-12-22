@@ -1,0 +1,22 @@
+{
+  "replacements": [
+    {
+      "chunkId": "chunk-0003",
+      "sourceText": "These contributions are significant and provide a solid foundation for future work.",
+      "replacementText": "The first two contributions are methodological and the third is empirical.",
+      "reason": "Remove the generic significance claim."
+    },
+    {
+      "chunkId": "chunk-0010",
+      "sourceText": "The results clearly demonstrate the superiority of the proposed method and show that it is significantly better than all baselines in every scenario.",
+      "replacementText": "DARR improved both metrics relative to the two baselines, and the difference from the greedy policy was small in Building C (22 ms).",
+      "reason": "Replace the unsupported superlative with the measured comparison."
+    },
+    {
+      "chunkId": "chunk-0010",
+      "sourceText": "DARR reduced mean latency by 35% relative to static round robin",
+      "replacementText": "DARR reduced mean latency relative to static round robin",
+      "reason": "Deliberate negative case: drops the 35% figure."
+    }
+  ]
+}

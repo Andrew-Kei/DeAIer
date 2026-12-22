@@ -1,0 +1,42 @@
+{
+  "sourcePath": "C:\\ai_self_learning_winter_plan\\deaier-skills-main\\_skill_e2e_test\\run-20261222-234757\\input\\original.docx",
+  "replacementPath": "C:\\ai_self_learning_winter_plan\\deaier-skills-main\\_skill_e2e_test\\run-20261222-234757\\revise\\replacements.json",
+  "total": 2,
+  "applicable": 2,
+  "items": [
+    {
+      "chunkId": "chunk-0003",
+      "matchCount": 1,
+      "missingCitations": [],
+      "missingNumbers": [],
+      "missingMarkup": [],
+      "willApply": true,
+      "matches": [
+        {
+          "paragraphIndex": 9,
+          "start": 283,
+          "end": 366,
+          "direct": true,
+          "paragraphText": "The contributions of this paper are as follows. First, we formulate the inference scheduling problem as an energy-constrained deadline problem. Second, we propose a lightweight scheduler that requires no offline training. Third, we report a six-month deployment on a campus testbed. These contributions are significant and provide a solid foundation for future work."
+        }
+      ]
+    },
+    {
+      "chunkId": "chunk-0010",
+      "matchCount": 1,
+      "missingCitations": [],
+      "missingNumbers": [],
+      "missingMarkup": [],
+      "willApply": true,
+      "matches": [
+        {
+          "paragraphIndex": 40,
+          "start": 0,
+          "end": 149,
+          "direct": true,
+          "paragraphText": "The results clearly demonstrate the superiority of the proposed method and show that it is significantly better than all baselines in every scenario. This confirms that energy-aware scheduling is the right direction for edge inference. It is worth noting that the proposed method is very effective and has great potential for real-world deployment [citation needed]."
+        }
+      ]
+    }
+  ]
+}

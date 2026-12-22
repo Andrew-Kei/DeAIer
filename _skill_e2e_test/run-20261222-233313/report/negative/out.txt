@@ -1,0 +1,14 @@
+{
+  "error": "incomplete-results",
+  "coverage": {
+    "chunks": 12,
+    "judged": 11,
+    "judgedChars": 5854,
+    "totalChars": 6125,
+    "ratio": 0.9558,
+    "complete": false,
+    "missingChunkIds": [
+      "chunk-0007"
+    ]
+  }
+}

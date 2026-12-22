@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DeAIer · Adaptive Scheduling for Low-Power Edge Inference in Campus Sensor Networks</title>
+  <style>
+    :root { --ink: #1F2933; --muted: #6B7280; --line: #E3E7ED; --soft: #F6F7F9; --accent: #24406B;
+            --high: #C92A2A; --high-t: #FFF0F0; --medium: #D9730D; --medium-t: #FFF4E6; --low: #2F9E44; --low-t: #EBF7EE; }
+    * { box-sizing: border-box; }
+    html { background: #ECEFF3; }
+    body { margin: 0; color: var(--ink); font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "Helvetica Neue", Arial, sans-serif;
+           font-size: 14px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    .page { max-width: 920px; margin: 28px auto; background: #fff; padding: 36px 52px 32px; border-radius: 2px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 10px 30px rgba(15, 23, 42, .06); }
+    .eyebrow { font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+    h1 { font-size: 23px; line-height: 1.4; margin: 6px 0 8px; font-weight: 650; padding-bottom: 12px; border-bottom: 2px solid var(--accent); }
+    .meta { color: var(--muted); font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 2px 18px; }
+    .meta b { color: var(--ink); font-weight: 500; }
+    .banner { margin-top: 18px; border-left: 3px solid #E8A317; background: #FFF8E6; color: #7A4B00; padding: 10px 14px; font-weight: 600; }
+    .hero { display: grid; grid-template-columns: 210px 1fr; margin-top: 22px; border: 1px solid var(--line); border-radius: 6px; }
+    .hero .score { padding: 18px 22px 16px; background: var(--soft); border-right: 1px solid var(--line); border-radius: 6px 0 0 6px; }
+    .hero .score .label { font-size: 12.5px; color: var(--muted); }
+    .hero .score .value { font-size: 48px; line-height: 1.05; font-weight: 700; letter-spacing: -.02em; margin: 8px 0 6px; font-variant-numeric: tabular-nums; }
+    .hero .score .goal { font-size: 12.5px; font-weight: 600; }
+    .hero .side { padding: 18px 24px 16px; }
+    .hero .headline { font-size: 15.5px; font-weight: 600; line-height: 1.6; margin: 0 0 10px; }
+    .kpis { display: grid; grid-template-columns: 3fr 3fr 4fr; gap: 12px; margin: 0; }
+    .kpis div { border-top: 1px solid var(--line); padding-top: 6px; }
+    .kpis dt { font-size: 12px; color: var(--muted); }
+    .kpis dd { margin: 0; font-size: 18px; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .hero .explain { margin: 10px 0 0; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 12px; color: var(--muted); line-height: 1.6; }
+    .block { margin-top: 28px; }
+    .block.first { margin-top: 18px; }
+    h2 { font-size: 16px; font-weight: 650; margin: 0 0 10px; padding-bottom: 7px; border-bottom: 1px solid var(--line); display: flex; align-items: baseline; gap: 10px; }
+    h2 small { font-size: 12px; font-weight: 400; color: var(--muted); }
+    svg.strip { width: 100%; height: auto; display: block; overflow: visible; }
+    svg.strip a rect:hover { opacity: .75; }
+    .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .legend .hint { flex-basis: 100%; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+    .dot.high { background: var(--high); } .dot.medium { background: var(--medium); } .dot.low { background: var(--low); }
+    .dot.clear { background: #ADB5BD; height: 3px; vertical-align: 2px; } .dot.none { border: 1px dashed #ADB5BD; background: #fff; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th { text-align: left; font-size: 12px; font-weight: 500; color: var(--muted); padding: 6px 10px; border-bottom: 1px solid var(--line); background: var(--soft); }
+    td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+    tr { break-inside: avoid; page-break-inside: avoid; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    td.ids { color: var(--muted); font-size: 12px; }
+    tr.sub td { color: var(--muted); font-size: 12.5px; padding-top: 4px; padding-bottom: 4px; }
+    tr.sub td:first-child { padding-left: 28px; }
+    .ratebar { display: flex; align-items: center; gap: 10px; }
+    .ratebar .track { flex: 1; height: 6px; background: #EEF0F3; border-radius: 3px; overflow: hidden; }
+    .ratebar .fill { display: block; height: 100%; border-radius: 3px; }
+    .fill.high { background: var(--high); } .fill.medium { background: var(--medium); } .fill.low { background: var(--low); } .fill.clear { background: #ADB5BD; }
+    .ratebar b { width: 50px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+    .minor { color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .quote { color: #374151; background: #F3F4F6; padding: 1px 6px; border-radius: 3px; font-size: 12.5px; }
+    .lead { margin: 0 0 10px; }
+    .lead.warn { color: #8A3B00; }
+    .note { color: var(--muted); font-size: 12px; margin: 8px 0 0; }
+    .notes-only { margin-top: 16px; }
+    .tag { display: inline-block; font-size: 12px; line-height: 1.5; padding: 1px 8px; border-radius: 3px; font-weight: 600; white-space: nowrap; }
+    .tag.high { color: var(--high); background: var(--high-t); } .tag.medium { color: var(--medium); background: var(--medium-t); } .tag.low { color: var(--low); background: var(--low-t); }
+    table.passages td { padding: 12px 14px; }
+    table.passages td.original { border-left: 3px solid var(--line); }
+    table.passages tr.high td.original { border-left-color: var(--high); }
+    table.passages tr.medium td.original { border-left-color: var(--medium); }
+    table.passages tr.low td.original { border-left-color: var(--low); }
+    table.passages tr:target td { background: #FFFBEA; }
+    .where { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .original-text { font-size: 14px; line-height: 1.85; }
+    .why { margin-top: 8px; font-size: 12.5px; color: #4B5563; line-height: 1.65; }
+    .why .k { color: var(--muted); margin-right: 6px; }
+    .chip { display: inline-block; font-size: 11.5px; color: #4B5563; background: #F1F3F5; border-radius: 3px; padding: 0 6px; margin: 3px 4px 0 0; }
+    td.score { text-align: center; vertical-align: middle; }
+    td.score .v { display: block; margin-top: 6px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .closing { margin-top: 32px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .closing p { margin: 3px 0; }
+    a { color: var(--accent); }
+    @media (max-width: 760px) {
+      .page { margin: 0; padding: 22px 18px; box-shadow: none; }
+      .hero { grid-template-columns: 1fr; } .kpis { grid-template-columns: 1fr 1fr; } .hero .score { border-right: 0; border-bottom: 1px solid var(--line); border-radius: 6px 6px 0 0; }
+    }
+    @page { size: A4; margin: 14mm 14mm 16mm; }
+    @media print {
+      html { background: #fff; } .page { margin: 0; padding: 0; max-width: none; box-shadow: none; }
+      h2 { break-after: avoid; page-break-after: avoid; }
+      .hero, .tag, .dot, .fill, .chip, .quote, th, svg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="eyebrow">DeAIer</div>
+  <h1>Adaptive Scheduling for Low-Power Edge Inference in Campus Sensor Networks</h1>
+  <div class="meta"><span>作者 <b>Test Fixture Author</b></span><span>检测时间 <b>2026-12-22 23:36</b></span><span>检测类型 <b>AIGC 写作检测（判断模型：Bionic agent (DeAIer skill installation test, manual reading of scan chunks)）</b></span><span>检测字数 <b>6125</b></span></div>
+  
+  <section class="hero">
+    <div class="score">
+      <div class="label">AI Rate</div>
+      <div class="value" style="color:#04111E">36.3%</div>
+      
+    </div>
+    <div class="side">
+      <p class="headline">共标出 16 个疑似片段（中风险 13 个、低风险 3 个），1 Introduction贡献最多。</p>
+      <dl class="kpis"><div><dt>疑似AI率</dt><dd>69.8%</dd></div><div><dt>人写作率</dt><dd>63.7%</dd></div><div><dt>疑似AI写作字数 / 总字数</dt><dd>4278 / 6125</dd></div></dl>
+      <p class="explain">AI率 = 各疑似片段的字数 × AIGC值，求和后除以全文字数；疑似AI率 = AIGC 值 ≥0.30 的片段字数 ÷ 全文字数。均为参考值，不等同于知网、维普、Turnitin 等平台的检测结果。</p>
+    </div>
+  </section>
+<section class="block first">
+  <h2>疑似片段分布 <small>点色块可跳到对应原文</small></h2>
+  <div class="strip-wrap"><svg class="strip" viewBox="0 0 816 62" role="img" aria-label="疑似片段在全文中的位置"><line x1="0" y1="38.0" x2="816" y2="38.0" stroke="#DEE2E6" stroke-width="1"/><a href="#chunk-0001"><rect x="0.0" y="25.8" width="97.9" height="12.2" fill="#2F9E44"><title>Abstract · 低风险 · AIGC值 0.42</title></rect></a><a href="#chunk-0002"><rect x="99.4" y="15.6" width="92.4" height="22.4" fill="#D9730D"><title>1 Introduction · 中风险 · AIGC值 0.50</title></rect></a><a href="#chunk-0003"><rect x="193.3" y="15.6" width="40.3" height="22.4" fill="#D9730D"><title>1 Introduction · 中风险 · AIGC值 0.58</title></rect></a><a href="#chunk-0004"><rect x="235.1" y="15.6" width="65.5" height="22.4" fill="#D9730D"><title>1 Introduction · 中风险 · AIGC值 0.55</title></rect></a><rect x="302.2" y="34.6" width="35.0" height="3.4" fill="#343536"><title>1 Introduction · 未标出 · AIGC值 0.25</title></rect><rect x="338.7" y="34.6" width="91.5" height="3.4" fill="#343536"><title>2 Related Work · 未标出 · AIGC值 0.28</title></rect><rect x="431.6" y="34.6" width="34.6" height="3.4" fill="#343536"><title>3 Method · 未标出 · AIGC值 0.12</title></rect><rect x="467.8" y="34.6" width="36.1" height="3.4" fill="#343536"><title>3 Method · 未标出 · AIGC值 0.15</title></rect><rect x="505.3" y="34.6" width="41.4" height="3.4" fill="#343536"><title>3 Method · 未标出 · AIGC值 0.20</title></rect><a href="#chunk-0010"><rect x="548.2" y="15.6" width="99.9" height="22.4" fill="#D9730D"><title>4 Results · 中风险 · AIGC值 0.58</title></rect></a><a href="#chunk-0011"><rect x="649.6" y="15.6" width="80.3" height="22.4" fill="#D9730D"><title>5 Discussion · 中风险 · AIGC值 0.50</title></rect></a><a href="#chunk-0012"><rect x="731.4" y="15.6" width="83.1" height="22.4" fill="#D9730D"><title>6 Conclusion · 中风险 · AIGC值 0.55</title></rect></a><line x1="0.0" y1="38.0" x2="0.0" y2="46.0" stroke="#868E96" stroke-width="1"/><text x="4.0" y="56.0" font-size="11.5" fill="#495057">Abstract</text><line x1="99.4" y1="38.0" x2="99.4" y2="46.0" stroke="#868E96" stroke-width="1"/><text x="103.4" y="56.0" font-size="11.5" fill="#495057">1 Introduction</text><line x1="338.7" y1="38.0" x2="338.7" y2="46.0" stroke="#868E96" stroke-width="1"/><text x="342.7" y="56.0" font-size="11.5" fill="#495057">2 Related Wo…</text><line x1="431.6" y1="38.0" x2="431.6" y2="46.0" stroke="#868E96" stroke-width="1"/><text x="435.6" y="56.0" font-size="11.5" fill="#495057">3 Method</text><line x1="548.2" y1="38.0" x2="548.2" y2="46.0" stroke="#868E96" stroke-width="1"/><text x="552.2" y="56.0" font-size="11.5" fill="#495057">4 Results</text><line x1="649.6" y1="38.0" x2="649.6" y2="46.0" stroke="#868E96" stroke-width="1"/><text x="653.6" y="56.0" font-size="11.5" fill="#495057">5 Discussi…</text><line x1="731.4" y1="38.0" x2="731.4" y2="46.0" stroke="#868E96" stroke-width="1"/><text x="735.4" y="56.0" font-size="11.5" fill="#495057">6 Conclusi…</text></svg></div>
+  <div class="legend"><span><i class="dot high"></i>高风险</span><span><i class="dot medium"></i>中风险</span><span><i class="dot low"></i>低风险</span><span><i class="dot clear"></i>未标出</span><span class="hint">从左到右是全文正文，宽度按字数，越高越可疑；不含参考文献、致谢等未检测内容</span></div>
+</section>
+<section class="block">
+  <h2>生成痕迹残留（提交前请处理）（1 处）</h2>
+  <p class="lead warn">对话回复语、AI 工具的引用标记、未填写的占位符或残留的 Markdown 符号。无论 AI 率高低，提交前都应删除或补全；它们不计入 AI 率。</p>
+  <table class="grid"><thead><tr><th style="width:22%">类型</th><th>原文</th></tr></thead><tbody>
+<tr><td><span class="tag high">未填写的占位符</span></td><td>…potential for real-world deployment [citation needed].</td></tr>
+  </tbody></table>
+</section>
+<section class="block">
+  <h2>章节分布 <small>按对全文 AI 率的贡献排序</small></h2>
+  <table class="grid"><thead><tr><th>章节</th><th style="width:11%">字数</th><th style="width:12%">疑似字数</th><th style="width:30%">章节AI率</th></tr></thead><tbody>
+<tr><td>1 Introduction</td><td class="num">1796</td><td class="num">1522</td><td><div class="ratebar"><span class="track"><span class="fill medium" style="width:45.2%"></span></span><b style="color:#D9730D">45.2%</b></div></td></tr>
+<tr class="sub"><td>1.1 Background</td><td class="num">503</td><td class="num">503</td><td><div class="ratebar"><span class="track"><span class="fill medium" style="width:55.0%"></span></span><b style="color:#D9730D">55.0%</b></div></td></tr>
+<tr><td>4 Results</td><td class="num">761</td><td class="num">761</td><td><div class="ratebar"><span class="track"><span class="fill medium" style="width:58.0%"></span></span><b style="color:#D9730D">58.0%</b></div></td></tr>
+<tr><td>6 Conclusion</td><td class="num">635</td><td class="num">635</td><td><div class="ratebar"><span class="track"><span class="fill medium" style="width:55.0%"></span></span><b style="color:#D9730D">55.0%</b></div></td></tr>
+<tr><td>Abstract</td><td class="num">746</td><td class="num">746</td><td><div class="ratebar"><span class="track"><span class="fill low" style="width:42.0%"></span></span><b style="color:#2F9E44">42.0%</b></div></td></tr>
+<tr><td>5 Discussion</td><td class="num">614</td><td class="num">614</td><td><div class="ratebar"><span class="track"><span class="fill medium" style="width:50.0%"></span></span><b style="color:#D9730D">50.0%</b></div></td></tr>
+  </tbody></table>
+</section>
+<section class="block">
+  <h2>高频写作模式 <small>脚本统计，供改写参考</small></h2>
+  <table class="grid"><thead><tr><th style="width:30%">信号</th><th style="width:11%">出现片段数</th><th>原文示例</th><th style="width:20%">示例片段</th></tr></thead><tbody>
+<tr><td>句式节奏过于均匀</td><td class="num">5</td><td>-</td><td class="ids">chunk-0003、chunk-0005、chunk-0009</td></tr>
+<tr><td>泛化套话:crucial role</td><td class="num">4</td><td><span class="quote">plays an important role</span></td><td class="ids">chunk-0001、chunk-0002、chunk-0004</td></tr>
+<tr><td>模板表达:It is worth noting</td><td class="num">2</td><td><span class="quote">It is worth noting that</span></td><td class="ids">chunk-0002、chunk-0010</td></tr>
+<tr><td>句首重复:rq</td><td class="num">1</td><td>-</td><td class="ids">chunk-0005</td></tr>
+<tr><td>模板表达:Firstly/Secondly/Finally</td><td class="num">1</td><td><span class="quote">First, we formul…training. Third,</span></td><td class="ids">chunk-0003</td></tr>
+  </tbody></table>
+</section>
+<section class="block">
+  <h2>前后重复表述（7 处） <small>仅同文比对，不是查重结果</small></h2>
+  <table class="grid"><thead><tr><th style="width:43%">首次出现</th><th style="width:43%">再次出现</th><th>相似度</th></tr></thead><tbody>
+<tr><td>Edge computing plays an important role in modern intelligent systems.<div class="minor">Abstract</div></td><td>Edge computing plays an important role in modern intelligent systems.<div class="minor">1 Introduction</div></td><td class="num">100.0%</td></tr>
+<tr><td>Edge computing plays an important role in modern intelligent systems.<div class="minor">Abstract</div></td><td>Edge computing plays an important role in modern intelligent systems.<div class="minor">1.1 Background</div></td><td class="num">100.0%</td></tr>
+<tr><td>Edge computing plays an important role in modern intelligent systems.<div class="minor">Abstract</div></td><td>Edge computing plays an important role in modern intelligent systems, and scheduling is a key problem in this area.<div class="minor">5 Discussion</div></td><td class="num">100.0%</td></tr>
+<tr><td>The results show that the proposed method reduces the average inference latency from 412 ms to 268 ms and lowers the deadline miss rate from 6.2% to 2.8%.<div class="minor">Abstract</div></td><td>The results show that the proposed method reduces the average inference latency from 412 ms to 268 ms and lowers the deadline miss rate from 6.2% to 2.8%.<div class="minor">6 Conclusion</div></td><td class="num">100.0%</td></tr>
+<tr><td>The method assigns inference tasks to sensor nodes according to their remaining energy and their observed queueing delay.<div class="minor">Abstract</div></td><td>The method assigns inference tasks to sensor nodes according to their remaining energy and their observed queueing delay.<div class="minor">6 Conclusion</div></td><td class="num">100.0%</td></tr>
+<tr><td>In this paper, we propose an adaptive scheduling method for low-power edge inference in campus sensor networks.<div class="minor">Abstract</div></td><td>In this paper, we proposed an adaptive scheduling method for low-power edge inference in campus sensor networks.<div class="minor">6 Conclusion</div></td><td class="num">94.3%</td></tr>
+<tr><td>We evaluate the method on 120 nodes deployed in three campus buildings over six months.<div class="minor">Abstract</div></td><td>We evaluated the method on 120 nodes deployed in three campus buildings over six months.<div class="minor">6 Conclusion</div></td><td class="num">92.5%</td></tr>
+  </tbody></table>
+</section>
+<section class="block notes-only">
+  <p class="note">未纳入检测的内容：参考文献 4 段（324 字）；封面与题名信息 3 段（127 字）；关键词 1 段（67 字）；图表标题 1 段（55 字）</p>
+</section>
+<section class="block" id="passages">
+  <h2>原文内容 / 疑似AI写作率（16 个片段）</h2>
+  <table class="passages"><thead><tr><th style="width:80%">原文内容</th><th>疑似AI写作率</th></tr></thead><tbody>
+<tr class="low" id="chunk-0001">
+  <td class="original"><div class="where">Abstract</div><div class="original-text">Edge computing plays an important role in modern intelligent systems. In recent years, with the rapid development of artificial intelligence and the Internet of Things, the deployment of inference workloads on battery-powered devices has attracted extensive attention. In this paper, we propose an adaptive scheduling method for low-power edge inference in campus sensor networks.</div><div class="why"><div><span class="k">检测原因</span>Opens with a broad importance claim (&quot;plays an important role in modern intelligent systems&quot;) and closes with a stock value sentence (&quot;demonstrate the effectiveness ... provide useful insights&quot;). The middle sentences do carry concrete figures (120 nodes, six months, 412 ms to 268 ms). Formulaic framing around specific content.</div><div><span class="chip">generic_claim</span><span class="chip">formulaic_closure</span><span class="chip">significance_inflation</span></div><div class="minor">命中：「plays an important role」</div></div></td>
+  <td class="score"><span class="tag low">低风险</span><span class="v">AIGC值：0.420</span></td>
+</tr>
+<tr class="low">
+  <td class="original"><div class="where">Abstract</div><div class="original-text">The method assigns inference tasks to sensor nodes according to their remaining energy and their observed queueing delay. We evaluate the method on 120 nodes deployed in three campus buildings over six months. The results show that the proposed method reduces the average inference latency from 412 ms to 268 ms and lowers the deadline miss rate from 6.2% to 2.8%.</div><div class="why"><div><span class="k">检测原因</span>Opens with a broad importance claim (&quot;plays an important role in modern intelligent systems&quot;) and closes with a stock value sentence (&quot;demonstrate the effectiveness ... provide useful insights&quot;). The middle sentences do carry concrete figures (120 nodes, six months, 412 ms to 268 ms). Formulaic framing around specific content.</div><div><span class="chip">generic_claim</span><span class="chip">formulaic_closure</span><span class="chip">significance_inflation</span></div></div></td>
+  <td class="score"><span class="tag low">低风险</span><span class="v">AIGC值：0.420</span></td>
+</tr>
+<tr class="low">
+  <td class="original"><div class="where">Abstract</div><div class="original-text">The findings demonstrate the effectiveness of the proposed approach and provide useful insights for the design of future edge systems.</div><div class="why"><div><span class="k">检测原因</span>Opens with a broad importance claim (&quot;plays an important role in modern intelligent systems&quot;) and closes with a stock value sentence (&quot;demonstrate the effectiveness ... provide useful insights&quot;). The middle sentences do carry concrete figures (120 nodes, six months, 412 ms to 268 ms). Formulaic framing around specific content.</div><div><span class="chip">generic_claim</span><span class="chip">formulaic_closure</span><span class="chip">significance_inflation</span></div></div></td>
+  <td class="score"><span class="tag low">低风险</span><span class="v">AIGC值：0.420</span></td>
+</tr>
+<tr class="medium" id="chunk-0002">
+  <td class="original"><div class="where">1 Introduction</div><div class="original-text">In recent years, with the rapid development of artificial intelligence and the Internet of Things, edge computing has attracted extensive attention from both academia and industry. Edge computing plays an important role in modern intelligent systems. It is worth noting that edge computing is very important for many practical applications, and many researchers have studied this problem from different perspectives.</div><div class="why"><div><span class="k">检测原因</span>First paragraph uses &quot;with the rapid development of&quot;, &quot;It is worth noting that&quot; and a self-referential vagueness (&quot;many researchers have studied this problem from different perspectives&quot;) with no citation. Second paragraph is specific (64 MB RAM, 8-34 mW, 0.8 tasks/min, 500 ms deadline), so only part of the chunk shows the pattern.</div><div><span class="chip">template_phrase</span><span class="chip">generic_claim</span><span class="chip">missing_boundary</span></div><div class="minor">命中：「It is worth noting that」「plays an important role」</div></div></td>
+  <td class="score"><span class="tag medium">中风险</span><span class="v">AIGC值：0.500</span></td>
+</tr>
+<tr class="medium">
+  <td class="original"><div class="where">1 Introduction</div><div class="original-text">Battery-powered sensor nodes are usually constrained in memory and in energy. On the testbed used in this study, every node provides 64 MB of RAM and draws between 8 mW and 34 mW depending on the duty cycle. Inference tasks arrive at a mean rate of 0.8 tasks per minute per node during teaching hours, and each task must complete within 500 ms to be useful for the occupancy-monitoring application described in Section 3.</div><div class="why"><div><span class="k">检测原因</span>First paragraph uses &quot;with the rapid development of&quot;, &quot;It is worth noting that&quot; and a self-referential vagueness (&quot;many researchers have studied this problem from different perspectives&quot;) with no citation. Second paragraph is specific (64 MB RAM, 8-34 mW, 0.8 tasks/min, 500 ms deadline), so only part of the chunk shows the pattern.</div><div><span class="chip">template_phrase</span><span class="chip">generic_claim</span><span class="chip">missing_boundary</span></div></div></td>
+  <td class="score"><span class="tag medium">中风险</span><span class="v">AIGC值：0.500</span></td>
+</tr>
+<tr class="medium" id="chunk-0003">
+  <td class="original"><div class="where">1 Introduction</div><div class="original-text">The contributions of this paper are as follows. First, we formulate the inference scheduling problem as an energy-constrained deadline problem. Second, we propose a lightweight scheduler that requires no offline training. Third, we report a six-month deployment on a campus testbed. These contributions are significant and provide a solid foundation for future work.</div><div class="why"><div><span class="k">检测原因</span>Contribution list in First/Second/Third form followed by an unmotivated closing claim (&quot;These contributions are significant and provide a solid foundation for future work&quot;). The three contributions themselves are stated concretely, but the framing is formulaic.</div><div><span class="chip">contribution_list</span><span class="chip">significance_inflation</span><span class="chip">uniform_rhythm</span></div><div class="minor">命中：「First, we formul…training. Third,」</div></div></td>
+  <td class="score"><span class="tag medium">中风险</span><span class="v">AIGC值：0.580</span></td>
+</tr>
+<tr class="medium" id="chunk-0004">
+  <td class="original"><div class="where">1 Introduction · 1.1 Background</div><div class="original-text">Edge computing has become a key technology for many applications. Edge computing plays an important role in modern intelligent systems. Many studies have shown that edge computing can improve the performance of intelligent applications, although the exact conditions under which these improvements appear are rarely discussed.</div><div class="why"><div><span class="k">检测原因</span>The sentence &quot;Edge computing plays an important role in modern intelligent systems.&quot; is repeated verbatim from the abstract and appears again in Section 5. The paragraph also generalises (&quot;Many studies have shown that edge computing can improve the performance&quot;) without naming any study.</div><div><span class="chip">internal_repetition</span><span class="chip">generic_claim</span><span class="chip">missing_citation</span></div><div class="minor">命中：「plays an important role」</div></div></td>
+  <td class="score"><span class="tag medium">中风险</span><span class="v">AIGC值：0.550</span></td>
+</tr>
+<tr class="medium">
+  <td class="original"><div class="where">1 Introduction · 1.1 Background</div><div class="original-text">Sensor networks in campus buildings generate continuous streams of occupancy, temperature and acoustic measurements. The occupancy stream used here is sampled once per second per room, and the raw stream is aggregated into 30-second windows before inference.</div><div class="why"><div><span class="k">检测原因</span>The sentence &quot;Edge computing plays an important role in modern intelligent systems.&quot; is repeated verbatim from the abstract and appears again in Section 5. The paragraph also generalises (&quot;Many studies have shown that edge computing can improve the performance&quot;) without naming any study.</div><div><span class="chip">internal_repetition</span><span class="chip">generic_claim</span><span class="chip">missing_citation</span></div></div></td>
+  <td class="score"><span class="tag medium">中风险</span><span class="v">AIGC值：0.550</span></td>
+</tr>
+<tr class="medium" id="chunk-0010">
+  <td class="original"><div class="where">4 Results</div><div class="original-text">DARR reduced mean latency by 35% relative to static round robin and lowered energy per inference from 21.4 mJ to 17.9 mJ. The deadline miss rate fell from 6.2% to 2.8%. The greedy policy reached 331 ms and 19.8 mJ, which places it between the two other configurations on both metrics.</div><div class="why"><div><span class="k">检测原因</span>Two of three paragraphs report numbers precisely (35%, 21.4 to 17.9 mJ, 6.2% to 2.8%, 331 ms, 22 ms). The second paragraph overclaims (&quot;clearly demonstrate the superiority ... better than all baselines in every scenario&quot;) - which the Building C result in the same chunk qualifies - and ends with &quot;It is worth noting that ...&quot; plus an unfilled &quot;[citation needed]&quot; placeholder.</div><div><span class="chip">unsupported_superlative</span><span class="chip">template_phrase</span><span class="chip">citation_placeholder</span><span class="chip">overgeneralization</span></div></div></td>
+  <td class="score"><span class="tag medium">中风险</span><span class="v">AIGC值：0.580</span></td>
+</tr>
+<tr class="medium">
+  <td class="original"><div class="where">4 Results</div><div class="original-text">The results clearly demonstrate the superiority of the proposed method and show that it is significantly better than all baselines in every scenario. This confirms that energy-aware scheduling is the right direction for edge inference. It is worth noting that the proposed method is very effective and has great potential for real-world deployment [citation needed].</div><div class="why"><div><span class="k">检测原因</span>Two of three paragraphs report numbers precisely (35%, 21.4 to 17.9 mJ, 6.2% to 2.8%, 331 ms, 22 ms). The second paragraph overclaims (&quot;clearly demonstrate the superiority ... better than all baselines in every scenario&quot;) - which the Building C result in the same chunk qualifies - and ends with &quot;It is worth noting that ...&quot; plus an unfilled &quot;[citation needed]&quot; placeholder.</div><div><span class="chip">unsupported_superlative</span><span class="chip">template_phrase</span><span class="chip">citation_placeholder</span><span class="chip">overgeneralization</span></div><div class="minor">命中：「It is worth noting that」</div></div></td>
+  <td class="score"><span class="tag medium">中风险</span><span class="v">AIGC值：0.580</span></td>
+</tr>
+<tr class="medium">
+  <td class="original"><div class="where">4 Results</div><div class="original-text">We also observed that the benefit of DARR was larger in Building B, where the load per node was highest. In Building C the difference between DARR and the greedy policy was 22 ms, which is within the range of run-to-run variation measured during the pilot week.</div><div class="why"><div><span class="k">检测原因</span>Two of three paragraphs report numbers precisely (35%, 21.4 to 17.9 mJ, 6.2% to 2.8%, 331 ms, 22 ms). The second paragraph overclaims (&quot;clearly demonstrate the superiority ... better than all baselines in every scenario&quot;) - which the Building C result in the same chunk qualifies - and ends with &quot;It is worth noting that ...&quot; plus an unfilled &quot;[citation needed]&quot; placeholder.</div><div><span class="chip">unsupported_superlative</span><span class="chip">template_phrase</span><span class="chip">citation_placeholder</span><span class="chip">overgeneralization</span></div></div></td>
+  <td class="score"><span class="tag medium">中风险</span><span class="v">AIGC值：0.580</span></td>
+</tr>
+<tr class="medium" id="chunk-0011">
+  <td class="original"><div class="where">5 Discussion</div><div class="original-text">The experimental results show that the proposed method is effective. Edge computing plays an important role in modern intelligent systems, and scheduling is a key problem in this area. The findings of this study are consistent with those reported in previous work, and they provide useful guidance for practitioners who design similar systems.</div><div class="why"><div><span class="k">检测原因</span>First paragraph asserts effectiveness and consistency with &quot;previous work&quot; without a citation, and repeats the abstract&#x27;s &quot;Edge computing plays an important role ...&quot; sentence. The limitations paragraph, by contrast, is specific (single campus, one sensor family, mains power in Building C, 12 MB model cap).</div><div><span class="chip">generic_claim</span><span class="chip">internal_repetition</span><span class="chip">missing_citation</span></div><div class="minor">命中：「plays an important role」</div></div></td>
+  <td class="score"><span class="tag medium">中风险</span><span class="v">AIGC值：0.500</span></td>
+</tr>
+<tr class="medium">
+  <td class="original"><div class="where">5 Discussion</div><div class="original-text">Several limitations should be acknowledged. The deployment covered a single campus, and the occupancy stream came from one sensor family. Nodes in Building C were powered from mains outlets during two of the four weeks, so the energy figures for that building reflect a mixed power supply. We did not evaluate the scheduler under adversarial workloads or with models larger than 12 MB.</div><div class="why"><div><span class="k">检测原因</span>First paragraph asserts effectiveness and consistency with &quot;previous work&quot; without a citation, and repeats the abstract&#x27;s &quot;Edge computing plays an important role ...&quot; sentence. The limitations paragraph, by contrast, is specific (single campus, one sensor family, mains power in Building C, 12 MB model cap).</div><div><span class="chip">generic_claim</span><span class="chip">internal_repetition</span><span class="chip">missing_citation</span></div></div></td>
+  <td class="score"><span class="tag medium">中风险</span><span class="v">AIGC值：0.500</span></td>
+</tr>
+<tr class="medium" id="chunk-0012">
+  <td class="original"><div class="where">6 Conclusion</div><div class="original-text">In this paper, we proposed an adaptive scheduling method for low-power edge inference in campus sensor networks. The method assigns inference tasks to sensor nodes according to their remaining energy and their observed queueing delay. We evaluated the method on 120 nodes deployed in three campus buildings over six months.</div><div class="why"><div><span class="k">检测原因</span>Conclusion restates the abstract almost verbatim (two sentences at similarity 1.0 and two above 0.9), then closes with &quot;Overall, the study shows ...&quot; and &quot;opens several directions for further research&quot;. The figures it repeats are correct for this document, so the issue is redundancy of framing, not accuracy.</div><div><span class="chip">internal_repetition</span><span class="chip">template_phrase</span><span class="chip">formulaic_closure</span></div></div></td>
+  <td class="score"><span class="tag medium">中风险</span><span class="v">AIGC值：0.550</span></td>
+</tr>
+<tr class="medium">
+  <td class="original"><div class="where">6 Conclusion</div><div class="original-text">The results show that the proposed method reduces the average inference latency from 412 ms to 268 ms and lowers the deadline miss rate from 6.2% to 2.8%.</div><div class="why"><div><span class="k">检测原因</span>Conclusion restates the abstract almost verbatim (two sentences at similarity 1.0 and two above 0.9), then closes with &quot;Overall, the study shows ...&quot; and &quot;opens several directions for further research&quot;. The figures it repeats are correct for this document, so the issue is redundancy of framing, not accuracy.</div><div><span class="chip">internal_repetition</span><span class="chip">template_phrase</span><span class="chip">formulaic_closure</span></div></div></td>
+  <td class="score"><span class="tag medium">中风险</span><span class="v">AIGC值：0.550</span></td>
+</tr>
+<tr class="medium">
+  <td class="original"><div class="where">6 Conclusion</div><div class="original-text">Future work will extend the scheduler to heterogeneous accelerators and will study its behaviour under longer deployment periods. Overall, the study shows that careful scheduling can improve both latency and energy use, and it opens several directions for further research.</div><div class="why"><div><span class="k">检测原因</span>Conclusion restates the abstract almost verbatim (two sentences at similarity 1.0 and two above 0.9), then closes with &quot;Overall, the study shows ...&quot; and &quot;opens several directions for further research&quot;. The figures it repeats are correct for this document, so the issue is redundancy of framing, not accuracy.</div><div><span class="chip">internal_repetition</span><span class="chip">template_phrase</span><span class="chip">formulaic_closure</span></div></div></td>
+  <td class="score"><span class="tag medium">中风险</span><span class="v">AIGC值：0.550</span></td>
+</tr>
+  </tbody></table>
+</section>
+  <footer class="closing">
+    <p>检测范围：ChatGPT/GPT、Claude、Gemini、DeepSeek、Qwen、豆包、Kimi腾讯元宝/混元、MiniMax、Grok 等大模型生成或润色的文本（及其他）</p>
+    <p>本报告由根据DeAIer逐段判断结果生成，仅供参考。</p>
+  </footer>
+</main>
+</body>
+</html>

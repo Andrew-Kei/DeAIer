@@ -1,0 +1,1 @@
+DeAIer: 1 of 12 chunks have no result: chunk-0007. Judge them (every chunk needs an entry, low values included), or pass --allow-partial to report over the judged text only (the report then says so).
