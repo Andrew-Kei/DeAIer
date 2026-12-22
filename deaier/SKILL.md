@@ -531,8 +531,4 @@ The batch reporting process handles documents with incomplete judgment results. 
 ## References
 
 - Read `references/ai_rate_signals.md` when modifying shared document-analysis signals or interpreting AIGC-related statistics.
-<<<<<<< HEAD
 - Read `references/report_format.md` when modifying report structure or presentation.
-=======
-- Read `references/report_format.md` when modifying report structure or presentation.
->>>>>>> 1f1ad2b (Update DeAIer skill and tests)
