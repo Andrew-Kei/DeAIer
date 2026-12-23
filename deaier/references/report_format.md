@@ -26,6 +26,13 @@ The conclusion block must include:
 
 The model must never generate or rewrite the summary sentence or its numerical values.
 
+### Metric Definitions
+
+- Preserve the existing definitions and calculation rules for all three metrics.
+- Do not assume that AI rate, suspicious AI rate, and human-writing rate are complements or mathematically interchangeable.
+- Use the existing evaluation and aggregation logic as the single source of truth.
+- If a metric is unavailable, omit it or explicitly mark it as unavailable. Never derive it from another metric unless the existing implementation explicitly defines that relationship.
+
 ## 2. AI-Writing Assessment and Fragment Analysis
 
 ### Fragment Distribution (`Distribution`)
@@ -59,6 +66,10 @@ Each suspicious passage row must:
 - Use the same numeric value, risk tier, and colour as the fragment distribution.
 - Optionally display reason notes below the original text. Reason notes must never replace the original content.
 - Display `targeted：「…」「…」` below the reason, listing up to three signal excerpts that occur within that passage. Word comments must carry the same line.
+- Include every judged chunk with an evaluation value of 0.30 or above.
+- Do not include unjudged chunks as suspicious passages.
+- Do not omit a qualifying passage because its reason or signal explanation is unavailable.
+- The number of displayed passage rows must equal the total suspicious fragment count in the conclusion.
 
 All passage counts and risk-tier counts must use the same underlying evaluation results as the conclusion and fragment distribution.
 
@@ -67,6 +78,16 @@ All passage counts and risk-tier counts must use the same underlying evaluation 
 This section extends the original AI-writing assessment with independent writing-quality analysis.
 
 AI-writing assessment and writing-quality analysis must remain separate. Neither score may be substituted for the other.
+
+### Article-Type and Disciplinary Context
+
+Writing-quality analysis must account for the article type, research design, discipline, and section purpose.
+
+- Use explicitly provided article-type information when available.
+- If the article type is not provided, infer it only when the document provides sufficient evidence.
+- Do not treat an uncertain article-type inference as established fact.
+- Evaluate writing issues against the conventions and expectations of the relevant article type.
+- Do not penalise legitimate genre-specific structures, terminology, evidence patterns, or rhetorical conventions.
 
 ### Writing Quality Overview
 

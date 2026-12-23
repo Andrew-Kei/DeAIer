@@ -163,6 +163,66 @@ Evaluate writing in its academic context. Consider whether the passage is:
 
 Do not treat conventional academic language, technical terminology, citations, or standard section structures as problems by themselves.
 
+**Academic Writing Review Framework**
+
+Use the following six dimensions as an internal framework for evaluating academic writing:
+
+1. **Clarity:** Whether ideas are expressed clearly, precisely, and unambiguously; whether key terms and claims are sufficiently explained.
+2. **Argumentation:** Whether claims are supported by appropriate evidence and reasoning; whether conclusions follow logically from the presented material.
+3. **Structure:** Whether information is organized coherently and whether paragraphs and sections serve their intended purposes.
+4. **Conciseness:** Whether the writing avoids unnecessary repetition, wordiness, and redundant explanations without sacrificing necessary detail.
+5. **Academic Style:** Whether the language, tone, terminology, and presentation are appropriate for academic communication in the relevant discipline.
+6. **Consistency:** Whether terminology, definitions, notation, claims, and descriptions remain consistent throughout the document.
+
+These dimensions are an Agent reasoning framework only. They do not introduce additional scores, result fields, report fields, or changes to the existing result schema. Apply them as relevant to the passage rather than forcing every dimension to produce a finding.
+
+**Section- and Discipline-Aware Evaluation**
+
+Interpret each passage according to its section purpose and disciplinary context. Do not apply one universal writing standard to every section.
+
+Examples of section-specific expectations include:
+
+- **Introduction:** Evaluate the clarity of the research background, problem statement, research gap, objectives, and contribution claims.
+- **Literature Review:** Evaluate the synthesis and comparison of prior work, the relevance of cited studies, and the clarity of the relationship between existing research and the current study.
+- **Methodology:** Evaluate the clarity, completeness, and reproducibility of the described methods, assumptions, procedures, and analytical choices.
+- **Results:** Evaluate whether findings are presented accurately and clearly, whether claims are supported by reported results, and whether interpretation is kept distinct from the presentation of findings where appropriate.
+- **Discussion:** Evaluate the interpretation of findings, the connection to research questions and prior work, the treatment of limitations, and whether conclusions are appropriately qualified.
+- **Conclusion:** Evaluate whether the conclusions follow from the study, address its objectives, and avoid introducing unsupported claims.
+
+These are contextual guidelines, not rigid requirements. Adapt them to the actual document structure, research design, and conventions of the relevant discipline. Do not assume that every paper uses the same section names or organization.
+
+Consider disciplinary differences when evaluating terminology, evidence standards, methodology, argumentation, and acceptable forms of academic expression. If the discipline or research context is unclear, avoid imposing assumptions based on an unrelated field.
+
+**Evidence and Explanation Requirements**
+
+For important findings, provide traceable support wherever the available source material permits:
+
+- Identify the relevant original passage or quote the minimum text necessary to locate it.
+- Refer to the exact `chunkId` from the scan output whenever available.
+- Explain the specific reason the passage requires attention, rather than relying on generic labels such as "unclear" or "weak argument."
+- Connect the observation to the relevant review dimension or section-specific expectation when useful.
+
+Clearly distinguish between:
+
+- **Textual evidence:** What the source passage explicitly states or what can be directly observed in the document.
+- **Agent inference:** The interpretation, concern, or possible implication drawn from that textual evidence.
+
+Do not present an inference as an established fact. If a finding cannot be linked to a specific passage or chunk, explain the limitation rather than inventing a location or reference.
+
+**Uncertainty and Evaluation Limitations**
+
+Be explicit about limitations that materially affect the reliability of an assessment.
+
+In particular:
+
+- When the available text does not provide enough evidence to support a conclusion, state that the evidence is insufficient.
+- When the discipline, research design, terminology, or relevant technical background is unclear, avoid making definitive judgments that depend on that missing context.
+- When PDF extraction appears incomplete, disordered, or unreliable, identify the affected content and qualify findings that depend on it.
+- Do not infer missing arguments, methods, evidence, or author intentions as though they were present in the source.
+- Where appropriate, distinguish a confirmed writing issue from a possible issue that requires author clarification or additional context.
+
+Do not manufacture certainty to make an assessment appear more decisive.
+
 **Result format**
 
 Follow the result template generated by `sheet`. Each chunk must receive an assessment.
@@ -295,6 +355,17 @@ The replacement parser also supports optional fields:
 - `allowNumberChange`: a Boolean. Defaults to `false`. Set it to `true` only when the user explicitly approves the relevant numerical change.
 
 The parser also accepts `source` and `replacement` as alternative input keys, but prefer `sourceText` and `replacementText`.
+
+**Substantive Revision Principles**
+
+When preparing revisions, prioritize correcting substantive academic writing problems over superficial wording changes.
+
+- Address the underlying issue identified in the review, such as unclear reasoning, unsupported claims, missing logical connections, structural problems, or inconsistent terminology.
+- Do not replace words with synonyms merely to make a passage look different or appear more polished.
+- Preserve the author's original meaning, research argument, intended conclusions, supporting evidence, and citation relationships.
+- Preserve the author's academic voice and characteristic writing style wherever they do not interfere with clarity or correctness.
+- Do not strengthen, broaden, or alter a claim beyond what the original evidence supports.
+- If the intended meaning cannot be established confidently, ask for clarification rather than guessing.
 
 Rules:
 
