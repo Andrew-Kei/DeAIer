@@ -32,7 +32,8 @@ from ai_check import SUPPORTED_SUFFIXES, IncompleteResults, generate_report, loa
 from source_formats import _read_tex, _strip_latex_comments, latex_include_targets, latex_project_files  # noqa: E402
 
 MANIFEST_NAME = "batch.json"
-OUTPUT_MARKERS = (".DeAIer-comments.", ".revised.", ".DeAIer.", "DeAIer")
+OUTPUT_MARKER_RE = re.compile(r"^DeAIer\d{8}-\d{6}\.")
+OUTPUT_MARKERS = (".DeAIer-comments.", ".revised.", ".DeAIer.")
 
 
 def doc_id(rel: Path) -> str:
@@ -89,7 +90,7 @@ def collect_documents(folder: Path, out_dir: Path, recursive: bool = False) -> t
             continue  # our own output folder
         if path.name.startswith("~$"):
             skipped.append({"path": rel, "reason": "Word lock file"})
-        elif any(marker in path.name for marker in OUTPUT_MARKERS):
+        elif any(marker in path.name for marker in OUTPUT_MARKERS) or OUTPUT_MARKER_RE.match(path.name):            
             skipped.append({"path": rel, "reason": "DeAIer output"})
         else:
             kept.append(path)
@@ -207,6 +208,8 @@ def batch_report(target: Path, annotate: bool = True, *, rate_target: float | No
                     pdfPath=summary["pdfPath"],
                     annotatedDocxPath=summary.get("annotatedDocxPath", ""),
                     residue=len(summary.get("generationResidue") or []),
+                    targetMet=((summary.get("target") or {}).get("met")),
+                    revisionChunks=len(summary.get("revisionPlan") or []),
                 )
     rows.sort(key=lambda r: (r["status"] != "done", -float(r.get("aiRate") or 0), r["file"]))
 
@@ -282,8 +285,8 @@ def write_batch_csv(path: Path, rows: list[dict[str, Any]]) -> None:
             writer.writerow(values)
 
 
-def target_cell(row: dict[str, Any]) -> str:
-    if "targetMet" not in row:
+def target_cell(row):
+    if "targetMet" not in row or row["targetMet"] is None:
         return "-"
     return "达标" if row["targetMet"] else f"未达标（需改 {row.get('revisionChunks', 0)} 段）"
 

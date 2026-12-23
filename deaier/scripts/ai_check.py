@@ -1848,8 +1848,8 @@ def delta_summary(previous: dict[str, Any], summary: dict[str, Any]) -> dict[str
         "resolved": len(before_flagged - after_flagged),
         "remaining": len(before_flagged & after_flagged),
         "new": len(after_flagged - before_flagged),
-        "carriedChunks": sum(1 for item in after_values if item["textHash"] in before_hashes),
-        "rejudgedChunks": sum(1 for item in after_values if item["textHash"] not in before_hashes),
+        "carriedChunks": sum(1 for item in after_values if item.get("textHash")in before_hashes),
+        "rejudgedChunks": sum(1 for item in after_values if item.get("textHash") not in before_hashes),
         "note": note,
     }
 
@@ -3201,7 +3201,7 @@ def render_pdf(path: Path, scan: dict[str, Any], rows: list[dict[str, Any]], sum
             para(f"检测范围：{DETECTION_SCOPE}", small_style),
             para("本报告由 DeAIer根据当前助手逐段判断结果生成", small_style),
             para("“片段”为检测自动划分，与原文自然段可能不同。", small_style),
-            Paragraph(f'color="{REPORT_ACCENT}">', small_style),
+            Paragraph(f'color="{REPORT_ACCENT}"', small_style),
         ]
 
         return story
@@ -3279,7 +3279,7 @@ def generate_report(
         render_pdf(pdf_path, scan, rows, summary)
     except Exception as exc:
         pdf_error = str(exc)
-        pdf_path = Path("")
+        pdf_path = None
 
     annotated_path, annotate_error, comment_count = "", "", 0
     source = Path(str(scan.get("sourcePath") or ""))
@@ -3298,9 +3298,9 @@ def generate_report(
         "annotatedComments": comment_count,
         "annotateError": annotate_error,
         "htmlPath": str(html_path.resolve()),
-        "pdfPath": str(pdf_path.resolve()) if str(pdf_path) else "",
+        "pdfPath": str(pdf_path.resolve()) if pdf_path else "",
         "pdfError": pdf_error,
-        "reportPath": str(pdf_path.resolve()) if str(pdf_path) else str(html_path.resolve()),
+        "reportPath": str(pdf_path.resolve()) if pdf_path else str(html_path.resolve()),
     }
     write_json(summary_path, output)
     output["summaryPath"] = str(summary_path.resolve())
